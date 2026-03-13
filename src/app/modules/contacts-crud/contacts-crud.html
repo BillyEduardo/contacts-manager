@@ -1,0 +1,167 @@
+<div class="contacts-crud">
+  <div class="page-header">
+    <span class="context-tag">LIST</span>
+    <div class="header-content">
+      <div>
+        <h1 class="page-title">Gestión de Contactos</h1>
+        <p class="results-count">
+          {{ filteredContacts().length }} de {{ contacts().length }} resultados encontrados
+        </p>
+      </div>
+      <button type="button" class="btn-primary" (click)="startAdd()">
+        <lucide-icon name="plus" size="16"></lucide-icon>
+        Nuevo contacto
+      </button>
+    </div>
+  </div>
+
+  <div class="filters-bar">
+    <div class="search-group">
+      <select class="filter-select" [value]="searchField()" (change)="onSearchFieldChange($event)">
+        <option value="name">Nombre</option>
+        <option value="email">Email</option>
+        <option value="phone">Teléfono</option>
+      </select>
+      <div class="search-input-wrap">
+        <lucide-icon name="search" size="18" class="search-icon"></lucide-icon>
+        <input
+          type="text"
+          class="search-input"
+          [placeholder]="searchPlaceholder()"
+          [value]="searchQuery()"
+          (input)="onSearch($event)"
+        />
+      </div>
+    </div>
+    <div class="filter-actions">
+      <button
+        type="button"
+        class="btn-secondary"
+        (click)="requestReset()"
+        title="Resetear a Original"
+      >
+        <lucide-icon name="download" size="16"></lucide-icon>
+        Resetear a Original
+      </button>
+    </div>
+  </div>
+
+  @if (contacts().length === 0) {
+    <div class="empty-state">
+      <p>No hay contactos. Carga desde la API o añade uno nuevo.</p>
+      <div class="empty-actions">
+        <button type="button" class="btn-secondary" (click)="requestReset()">
+          Resetear a Original
+        </button>
+        <button type="button" class="btn-primary" (click)="startAdd()">+ Nuevo contacto</button>
+      </div>
+    </div>
+  } @else {
+    <div class="table-container">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th>Teléfonos</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (contact of filteredContacts(); track contact.id) {
+            <tr>
+              <td data-label="ID">
+                <span class="id-link">{{ contact.id.slice(0, 8) }}</span>
+              </td>
+              <td data-label="Nombre">{{ contact.name }}</td>
+              <td data-label="Email">
+                <a [href]="'mailto:' + contact.email" class="email-link">{{ contact.email }}</a>
+              </td>
+              <td data-label="Teléfonos">
+                @if (contact.phones.length > 0) {
+                  <span class="phones-list">
+                    @for (phone of contact.phones; track phone; let last = $last) {
+                      {{ phone | phoneFormat }}
+                      @if (!last) {
+                        ,
+                      }
+                    }
+                  </span>
+                } @else {
+                  <span class="muted">—</span>
+                }
+              </td>
+              <td data-label="Acciones">
+                <div class="row-actions">
+                  <button
+                    type="button"
+                    class="btn-icon"
+                    (click)="startEdit(contact.id)"
+                    title="Editar"
+                    aria-label="Editar"
+                  >
+                    <lucide-icon name="pencil-line" size="18"></lucide-icon>
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-icon btn-icon-danger"
+                    (click)="requestDelete(contact.id)"
+                    title="Eliminar"
+                    aria-label="Eliminar"
+                  >
+                    <lucide-icon name="Trash2Icon" size="18"></lucide-icon>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (dialogOpen()) {
+    <div class="dialog-backdrop" (click)="onFormCancel()">
+      <div class="dialog-panel" (click)="$event.stopPropagation()">
+        <div class="dialog-header">
+          <button type="button" class="dialog-close" (click)="onFormCancel()" aria-label="Cerrar">
+            <lucide-icon name="x" size="18"></lucide-icon>
+          </button>
+        </div>
+        <div class="dialog-body">
+          <app-contact-form
+            [contact]="editingContact()"
+            (onCancel)="onFormCancel()"
+            (onSaved)="onFormSaved()"
+          />
+        </div>
+      </div>
+    </div>
+  }
+
+  <app-confirm-dialog
+    [open]="deleteDialogOpen()"
+    title="Eliminar contacto"
+    [message]="
+      deletingContact()
+        ? '¿Seguro que deseas eliminar a ' + deletingContact()!.name + '?'
+        : '¿Seguro que deseas eliminar este contacto?'
+    "
+    confirmLabel="Eliminar"
+    cancelLabel="Cancelar"
+    [danger]="true"
+    (confirmed)="onDeleteDialogConfirm()"
+    (cancelled)="onDeleteDialogCancel()"
+  />
+
+  <app-confirm-dialog
+    [open]="resetDialogOpen()"
+    title="Resetear a original"
+    message="¿Seguro que deseas restablecer los contactos a los datos originales? Se perderán todos los cambios."
+    confirmLabel="Resetear"
+    cancelLabel="Cancelar"
+    [danger]="false"
+    (confirmed)="onResetDialogConfirm()"
+    (cancelled)="onResetDialogCancel()"
+  />
+</div>

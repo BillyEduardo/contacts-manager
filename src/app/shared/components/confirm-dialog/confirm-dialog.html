@@ -1,0 +1,20 @@
+@if (open) {
+  <div class="confirm-dialog-backdrop" (click)="onCancel()">
+    <div class="confirm-dialog-panel" (click)="$event.stopPropagation()">
+      <div class="confirm-dialog-header">
+        <h2 class="confirm-dialog-title">{{ title }}</h2>
+      </div>
+      <div class="confirm-dialog-body">
+        <p>{{ message }}</p>
+      </div>
+      <div class="confirm-dialog-footer">
+        <button type="button" class="btn-secondary" (click)="onCancel()">
+          {{ cancelLabel }}
+        </button>
+        <button type="button" class="btn-primary" [class.btn-danger]="danger" (click)="onConfirm()">
+          {{ confirmLabel }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

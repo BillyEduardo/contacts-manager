@@ -1,0 +1,133 @@
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1.5rem;
+  height: 60px;
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  &-icon {
+    color: var(--accent-light);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  &-text {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+}
+
+.nav-menu {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nav-item {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(225, 239, 230, 0.75);
+
+  &.active {
+    color: #ffffff;
+    background: rgba(225, 239, 230, 0.12);
+    border-radius: 8px;
+  }
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.icon-btn {
+  position: relative;
+  padding: 0.5rem;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: rgba(225, 239, 230, 0.8);
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+
+  &:hover {
+    color: #ffffff;
+    background: rgba(225, 239, 230, 0.12);
+  }
+
+  .badge {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 6px;
+    height: 6px;
+    background: #dc2626;
+    border-radius: 50%;
+  }
+}
+
+.user-label {
+  font-size: 0.85rem;
+  color: rgba(225, 239, 230, 0.9);
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 50%;
+}
+
+@media (max-width: 767px) {
+  .app-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.4rem;
+    padding: 0.6rem 1rem 0.8rem;
+    height: auto;
+  }
+
+  .header-left,
+  .header-right {
+    width: 100%;
+  }
+
+  .header-left {
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .nav-menu {
+    display: none;
+  }
+
+  .header-right {
+    justify-content: flex-end;
+  }
+
+  .logo-text {
+    font-size: 1.1rem;
+  }
+}

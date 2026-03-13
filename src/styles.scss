@@ -1,1 +1,51 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --dark-purple: #160c28;
+  --primary: #160c28;
+  --accent: #efcb68;
+  --accent-hover: #e5c04d;
+  --accent-light: #f5e5b8;
+  --bg-subtle: #e1efe6;
+  --grey: #aeb7b3;
+  --dark-blue: #000411;
+  --text-primary: #160c28;
+  --text-secondary: #7a8386;
+  --border-color: #d4d9d7;
+  --card-bg: #ffffff;
+  --bg: #f5f7f6;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-main {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+}
+
+@media (min-width: 768px) {
+  .app-main {
+    padding: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-main {
+    padding: 2.5rem 3rem;
+  }
+}

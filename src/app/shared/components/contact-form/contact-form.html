@@ -1,0 +1,85 @@
+<form [formGroup]="form" (ngSubmit)="save()" class="contact-form">
+  <h2 class="form-title">{{ contact() ? 'Editar contacto' : 'Nuevo contacto' }}</h2>
+
+  <div class="form-group">
+    <label for="name">Nombre *</label>
+    <input id="name" type="text" formControlName="name" placeholder="Ej: Juan Pérez" />
+    @if (form.get('name')?.invalid && (form.get('name')?.touched || submitted)) {
+      <span class="error">
+        @if (form.get('name')?.errors?.['required']) {
+          El nombre es obligatorio.
+        }
+        @if (form.get('name')?.errors?.['minlength']) {
+          Mínimo 2 caracteres.
+        }
+        @if (form.get('name')?.errors?.['duplicate']) {
+          Ya existe un contacto con este nombre.
+        }
+      </span>
+    }
+  </div>
+
+  <div class="form-group">
+    <label for="email">Email *</label>
+    <input id="email" type="email" formControlName="email" placeholder="ejemplo@email.com" />
+    @if (form.get('email')?.invalid && (form.get('email')?.touched || submitted)) {
+      <span class="error">
+        @if (form.get('email')?.errors?.['required']) {
+          El email es obligatorio.
+        }
+        @if (form.get('email')?.errors?.['email']) {
+          Introduce un email válido.
+        }
+        @if (form.get('email')?.errors?.['duplicate']) {
+          Ya existe un contacto con este email.
+        }
+      </span>
+    }
+  </div>
+
+  <div class="form-group">
+    <div class="phones-header">
+      <label>Teléfonos</label>
+      <button type="button" class="btn-add" (click)="addPhone()">+ Añadir teléfono</button>
+    </div>
+    <div formArrayName="phones" class="phones-list">
+      @for (phoneGroup of phones.controls; track $index; let i = $index) {
+        <div [formGroupName]="i" class="phone-row">
+          <select formControlName="rdPrefix" class="phone-country">
+            <option value="809">R.D +1 809</option>
+            <option value="829">R.D +1 829</option>
+            <option value="849">R.D +1 849</option>
+          </select>
+          <input type="text" formControlName="number" placeholder="000 0000" />
+          <button
+            type="button"
+            class="btn-remove"
+            (click)="removePhone(i)"
+            [disabled]="phones.length <= 1"
+            title="Quitar teléfono"
+          >
+            ×
+          </button>
+        </div>
+        @if (
+          phones.at(i).get('number')?.invalid &&
+          (phones.at(i).get('number')?.touched || submitted)
+        ) {
+          <span class="error">
+            @if (phones.at(i).get('number')?.errors?.['invalidPhone']) {
+              Debe tener 7 dígitos (ej: 555 9999).
+            }
+            @if (phones.at(i).get('number')?.errors?.['duplicatePhone']) {
+              Este teléfono ya está registrado.
+            }
+          </span>
+        }
+      }
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button type="button" class="btn btn-cancel" (click)="cancel()">Cancelar</button>
+    <button type="submit" class="btn btn-save">Guardar</button>
+  </div>
+</form>

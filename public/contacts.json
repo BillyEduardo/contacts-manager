@@ -1,0 +1,20 @@
+[
+  {
+    "id": "1",
+    "name": "María García",
+    "email": "maria.garcia@email.com",
+    "phones": ["+1 829 555 1234", "+1 829 555 5678"]
+  },
+  {
+    "id": "2",
+    "name": "Carlos Rodríguez",
+    "email": "carlos.rodriguez@empresa.com",
+    "phones": ["+1 829 555 9999"]
+  },
+  {
+    "id": "3",
+    "name": "Ana Martínez López",
+    "email": "ana.martinez@gmail.com",
+    "phones": ["+1 829 555 1235", "+1 829 555 3213"]
+  }
+]
